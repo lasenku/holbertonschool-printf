@@ -1,0 +1,60 @@
+#include <stdarg.h>
+#include "main.h"
+
+/**
+ * handle_spec - prints the argument matching a conversion specifier
+ * @c: the conversion specifier character
+ * @ap: pointer to the list of arguments
+ *
+ * Return: number of characters printed
+ */
+static int handle_spec(char c, va_list *ap)
+{
+	switch (c)
+	{
+	case 'c':
+		return (print_char(ap));
+	case 's':
+		return (print_string(ap));
+	case '%':
+		return (print_percent(ap));
+	default:
+		return (_putchar('%') + _putchar(c));
+	}
+}
+
+/**
+ * _printf - produces output according to a format
+ * @format: character string containing zero or more directives
+ *
+ * Return: number of characters printed, or -1 on error
+ */
+int _printf(const char *format, ...)
+{
+	va_list args;
+	int i, count = 0;
+
+	if (format == NULL)
+		return (-1);
+
+	va_start(args, format);
+	for (i = 0; format[i] != '\0'; i++)
+	{
+		if (format[i] != '%')
+		{
+			count += _putchar(format[i]);
+			continue;
+		}
+
+		i++;
+		if (format[i] == '\0')
+		{
+			va_end(args);
+			return (-1);
+		}
+		count += handle_spec(format[i], &args);
+	}
+	va_end(args);
+
+	return (count);
+}

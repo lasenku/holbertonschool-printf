@@ -15,6 +15,7 @@ Returns the number of characters printed (excluding the null byte), or -1 on err
 | `%c` | prints a character |
 | `%s` | prints a string (`(null)` if the pointer is NULL) |
 | `%%` | prints a percent sign |
+| `%d`, `%i` | prints a signed decimal integer |
 
 ## Files
 

@@ -16,6 +16,9 @@ static int handle_spec(char c, va_list *ap)
 		return (print_char(ap));
 	case 's':
 		return (print_string(ap));
+	case 'd':
+	case 'i':
+		return (print_int(ap));
 	case '%':
 		return (print_percent(ap));
 	default:

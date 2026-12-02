@@ -46,3 +46,35 @@ int print_percent(va_list *ap)
 	(void)ap;
 	return (_putchar('%'));
 }
+
+/**
+ * print_int - prints an int argument in decimal
+ * @ap: pointer to the list of arguments
+ *
+ * Return: number of characters printed
+ */
+int print_int(va_list *ap)
+{
+	int num = va_arg(*ap, int);
+	unsigned int n;
+	char buf[12];
+	int i = 0, count = 0;
+
+	if (num < 0)
+	{
+		count += _putchar('-');
+		n = (unsigned int)(-(num + 1)) + 1;
+	}
+	else
+		n = (unsigned int)num;
+
+	do {
+		buf[i++] = (n % 10) + '0';
+		n /= 10;
+	} while (n > 0);
+
+	while (i > 0)
+		count += _putchar(buf[--i]);
+
+	return (count);
+}

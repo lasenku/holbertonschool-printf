@@ -1,5 +1,4 @@
 AI as a Code Reviewer: Auditing a Custom printf in C
-Dec 17, 2026 · @khawla
 Introduction
 I asked an AI to review my C code. The code is _printf, a small reimplementation of the C library's printf that I developed in a systems programming project.
 The implementation supports %c, %s, %%, %d and %i. It has four source files: _printf.c (the main loop and a dispatcher), handlers.c (one function per specifier), _putchar.c (one write call per character) and main.h (prototypes). It compiles with gcc -Wall -Werror -Wextra -pedantic -std=gnu89.
